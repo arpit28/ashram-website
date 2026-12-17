@@ -4,6 +4,9 @@ import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { pb } from "@/lib/pocketbase";
 
+// Force dynamic rendering for admin page (requires auth/backend)
+export const dynamic = "force-dynamic";
+
 type Tab = "rooms" | "bookings" | "settings" | "content";
 
 function loadAuth(): { token: string; admin: any } | null {

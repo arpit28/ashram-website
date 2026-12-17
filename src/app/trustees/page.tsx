@@ -57,7 +57,9 @@ export default function Trustees() {
                 <h3 className="font-deva text-xl font-semibold text-maroon-700">
                   {c.nameHi ? c.nameHi : t("नाम — पुष्टि की प्रतीक्षा में", "Name — pending")}
                 </h3>
-                <p className="mt-1 text-sm text-maroon-700/60">{t(c.hi, c.en)}</p>
+                {c.nameHi && (
+                  <p className="mt-1 text-sm text-maroon-700/60">{t(c.roleHi, c.roleEn)}</p>
+                )}
               </div>
             </Reveal>
           ))}

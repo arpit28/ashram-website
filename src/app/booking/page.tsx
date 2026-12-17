@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -18,7 +18,20 @@ const bookingSchema = z.object({
   captcha_answer: z.number().int(),
 });
 
-export default function Booking() {
+const UPI_VPA = "goswamidwarkad1@fbl";
+const UPI_NAME = "GOSWAMI DWARKADAS GHANSHYAMDAS CHARITABLE TRUST THAKUR GOVERDHAN NATH JI TRUST B";
+
+function BookingFallback() {
+  return (
+    <div className="mx-auto max-w-2xl px-4 py-16">
+      <div className="rounded-3xl border border-gold-500/15 bg-cream-50 p-8 shadow-sm">
+        <p className="text-center text-maroon-700/70">Loading...</p>
+      </div>
+    </div>
+  );
+}
+
+function BookingContent() {
   const { t } = useLang();
   const searchParams = useSearchParams();
   const roomId = searchParams.get("room") || "";
@@ -60,12 +73,52 @@ export default function Booking() {
       if (res.ok) {
         setSubmitted(true);
       } else {
-        alert(t("त्रुटि हुई।","An error occurred."));
+        alert(t("त्रुटि हुई।", "An error occurred."));
       }
     } catch (e) {
-      alert(t("त्रुटि हुई।","An error occurred."));
+      alert(t("त्रुटि हुई।", "An error occurred."));
     }
   };
+
+  if (submitted) {
+    return (
+      <>
+        <PageHeader
+          eyebrow={["बुकिंग", "Booking"]}
+          hi="बुकिंग अनुरोध प्राप्त"
+          en="Booking Request Received"
+          leadHi="आपका अनुरोध प्राप्त हो गया है। भुगतान के लिए नीचे दिए गए QR कोड को स्कैन करें।"
+          leadEn="Your request has been received. Scan the QR code below to complete payment."
+        />
+
+        <section className="mx-auto max-w-2xl px-4 py-16">
+          <div className="rounded-3xl border border-gold-500/15 bg-cream-50 p-8 shadow-sm space-y-6 text-center">
+            <Lotus className="mx-auto w-16 h-16 text-gold-500" />
+            <h3 className="text-2xl font-serif text-maroon-700">{t("भुगतान करें", "Make Payment")}</h3>
+            <p className="text-maroon-700/70">
+              {t("कृपया UPI ऐप से स्कैन करें", "Please scan with your UPI app")}
+            </p>
+            <img
+              src="/images/upi-qr.jpg"
+              alt="UPI QR Code for payment"
+              className="mx-auto max-w-xs rounded-xl border border-gold-300 bg-white p-4 shadow-sm"
+            />
+            <div className="text-sm text-maroon-700/70 space-y-1">
+              <p>
+                <strong>{t("UPI ID:", "UPI ID:")}</strong> {UPI_VPA}
+              </p>
+              <p>
+                <strong>{t("नाम:", "Name:")}</strong> {UPI_NAME}
+              </p>
+            </div>
+            <p className="text-xs text-maroon-500">
+              {t("भुगतान के बाद स्क्रीनशॉट सुरक्षित रखें।", "Keep a screenshot after payment.")}
+            </p>
+          </div>
+        </section>
+      </>
+    );
+  }
 
   return (
     <>
@@ -89,14 +142,14 @@ export default function Booking() {
               <input type="date" {...register("check_out")} className="mt-1 w-full rounded-xl border-gold-300 bg-cream-100 p-3" />
             </div>
             <div className="grid grid-cols-2 gap-4">
-               <div>
-                 <label className="block text-sm font-medium text-maroon-700">{t("अतिथि", "Guests")}</label>
-                 <input type="number" {...register("num_guests", { valueAsNumber: true })} className="mt-1 w-full rounded-xl border-gold-300 bg-cream-100 p-3" />
-               </div>
-               <div>
-                 <label className="block text-sm font-medium text-maroon-700">{t("शहर", "City")}</label>
-                 <input type="text" {...register("guest_city")} className="mt-1 w-full rounded-xl border-gold-300 bg-cream-100 p-3" />
-               </div>
+              <div>
+                <label className="block text-sm font-medium text-maroon-700">{t("अतिथि", "Guests")}</label>
+                <input type="number" {...register("num_guests", { valueAsNumber: true })} className="mt-1 w-full rounded-xl border-gold-300 bg-cream-100 p-3" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-maroon-700">{t("शहर", "City")}</label>
+                <input type="text" {...register("guest_city")} className="mt-1 w-full rounded-xl border-gold-300 bg-cream-100 p-3" />
+              </div>
             </div>
             <div>
               <label className="block text-sm font-medium text-maroon-700">{t("नाम", "Name")}</label>
@@ -119,5 +172,13 @@ export default function Booking() {
         </div>
       </section>
     </>
+  );
+}
+
+export default function Booking() {
+  return (
+    <Suspense fallback={<BookingFallback />}>
+      <BookingContent />
+    </Suspense>
   );
 }
