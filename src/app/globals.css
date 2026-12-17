@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-saffron-50: #fff4e8;
+  --color-saffron-100: #ffe4c8;
+  --color-saffron-200: #ffcb99;
+  --color-saffron-300: #ffab66;
+  --color-saffron-400: #ff8f33;
+  --color-saffron-500: #ff7a1a;
+  --color-saffron-600: #e65c00;
+  --color-saffron-700: #b84600;
+  --color-saffron-800: #8a3500;
+  --color-saffron-900: #5c2400;
+
+  --color-maroon-50: #fbeef0;
+  --color-maroon-100: #f3d1d5;
+  --color-maroon-200: #e39aa3;
+  --color-maroon-300: #c9626f;
+  --color-maroon-400: #a33344;
+  --color-maroon-500: #7c1a2b;
+  --color-maroon-600: #641320;
+  --color-maroon-700: #5a0f14;
+  --color-maroon-800: #450a0f;
+  --color-maroon-900: #2e0609;
+
+  --color-cream-50: #fdfaf1;
+  --color-cream-100: #fbf3e4;
+  --color-cream-200: #f5e7cc;
+  --color-cream-300: #edd9ad;
+  --color-cream-400: #e2c58a;
+
+  --color-gold-300: #e0c267;
+  --color-gold-400: #d4af37;
+  --color-gold-500: #c9a227;
+  --color-gold-600: #a8861d;
+
+  --font-display: var(--font-cormorant), var(--font-tiro), serif;
+  --font-deva: var(--font-tiro), var(--font-noto-deva), serif;
+  --font-body: var(--font-poppins), var(--font-tiro), system-ui, sans-serif;
+}
+
+:root {
+  --background: var(--color-cream-100);
+  --foreground: #2e0609;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+::selection {
+  background: var(--color-saffron-200);
+  color: var(--color-maroon-800);
+}
