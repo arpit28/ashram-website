@@ -41,9 +41,9 @@ export default function Booking() {
   });
 
   const [captcha, setCaptcha] = useState({ a: 5, b: 7 });
+  const [submitted, setSubmitted] = useState(false);
 
   const onSubmit = async (data: any) => {
-    // In next phase, add UPI payment placeholder step
     const bookingData = {
       ...data,
       roomType: roomId,
@@ -58,8 +58,7 @@ export default function Booking() {
         body: JSON.stringify(bookingData),
       });
       if (res.ok) {
-        alert(t("बुकिंग अनुरोध प्राप्त हुआ!","Booking request received!"));
-        router.push("/");
+        setSubmitted(true);
       } else {
         alert(t("त्रुटि हुई।","An error occurred."));
       }

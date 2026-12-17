@@ -61,6 +61,11 @@ export default function Donate() {
               hi="UPI QR कोड बाद में जोड़ा जाएगा — अभी ID कॉपी करें।"
               en="UPI QR code will be added later — copy the ID for now."
             />
+            <Reveal>
+              <div className="flex justify-center mt-8">
+                <img src="/images/upi-qr.jpg" alt="UPI QR Code" className="h-24 w-24 rounded-lg border-2 border-gold-400/40" />
+              </div>
+            </Reveal>
           </div>
         </Reveal>
       </section>

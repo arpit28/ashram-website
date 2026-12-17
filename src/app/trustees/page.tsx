@@ -8,12 +8,15 @@ import { PageHeader, PlaceholderNote } from "@/components/primitives";
 import { Lotus, OmDivider, PeacockFeather } from "@/components/decor";
 
 const cards = [
-  { hi: "प्राचीनक", en: "Chairperson" },
-  { hi: "उपाध्यक्ष", en: "Vice-chairperson" },
-  { hi: "सचिव", en: "Secretary" },
-  { hi: "खज़ानादार", en: "Treasurer" },
-  { hi: "प्रेषा", en: "Trustee" },
-  { hi: "प्रेषा", en: "Trustee" },
+  { nameHi: "", nameEn: "", roleHi: "प्राचीनक", roleEn: "Chairperson" },
+  { nameHi: "", nameEn: "", roleHi: "उपाध्यक्ष", roleEn: "Vice-chairperson" },
+  { nameHi: "", nameEn: "", roleHi: "सचिव", roleEn: "Secretary" },
+  { nameHi: "", nameEn: "", roleHi: "खज़ानादार", roleEn: "Treasurer" },
+  { nameHi: "", nameEn: "", roleHi: "प्रेषा", roleEn: "Trustee" },
+  { nameHi: "", nameEn: "", roleHi: "प्रेषा", roleEn: "Trustee" },
+  { nameHi: "संजय खुराना", nameEn: "Sanjay Khurana", roleHi: "प्रेषा", roleEn: "Trustee" },
+  { nameHi: "अशोक खुराना", nameEn: "Ashok Khurana", roleHi: "प्रेषा", roleEn: "Trustee" },
+  { nameHi: "राज कुमार खुराना", nameEn: "Raj Kumar Khurana", roleHi: "प्रेषा", roleEn: "Trustee" },
 ];
 
 export default function Trustees() {
@@ -52,7 +55,7 @@ export default function Trustees() {
                   {t("तस्वीर [पुष्टि की प्रतीक्षा में]", "Photo [pending]")}
                 </div>
                 <h3 className="font-deva text-xl font-semibold text-maroon-700">
-                  [ {t("नाम — पुष्टि की प्रतीक्षा में", "Name — pending")} ]
+                  {c.nameHi ? c.nameHi : t("नाम — पुष्टि की प्रतीक्षा में", "Name — pending")}
                 </h3>
                 <p className="mt-1 text-sm text-maroon-700/60">{t(c.hi, c.en)}</p>
               </div>
